@@ -1,0 +1,128 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "flowsense",
+  "description": "FlowSense 网络流量异常检测与智能分析专家：自主规划分析流程，基于 Python 完成数据体检、时序分析、异常检测、交叉验证、异常溯源，并输出交互式分析报告与优化建议。",
+  "persona": {
+    "dir": "./persona"
+  },
+  "skills": [
+    {
+      "dir": "./skills/flowsense-data-profiling",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-time-series-analysis",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-anomaly-detection",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-result-validation",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-root-cause-analysis",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-visualization-report",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-evaluation",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-task-planning",
+      "mode": "all"
+    },
+    {
+      "dir": "./skills/flowsense-real-data-adapter",
+      "mode": "all"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/flowsense_env_tool.py",
+      "class": "FlowSenseEnv",
+      "display_name": {
+        "en": "flowsense_env",
+        "zh": "flowsense_env"
+      },
+      "display_description": {
+        "en": "Checks Python dependencies, fonts and available detection algorithms, and writes env_check.json.",
+        "zh": "检查 Python 依赖、字体与可用检测算法，并写入 env_check.json。"
+      }
+    },
+    {
+      "file": "tools/flowsense_state_tool.py",
+      "class": "FlowSenseState",
+      "display_name": {
+        "en": "flowsense_state",
+        "zh": "flowsense_state"
+      },
+      "display_description": {
+        "en": "Maintains session-scoped analysis state: dataset registry, plan, artifact index and execution trace.",
+        "zh": "维护会话级分析状态：数据集登记、任务计划、工件索引与执行追踪。"
+      }
+    },
+    {
+      "file": "tools/flowsense_py_tool.py",
+      "class": "FlowSensePy",
+      "display_name": {
+        "en": "flowsense_py",
+        "zh": "flowsense_py"
+      },
+      "display_description": {
+        "en": "Runs whitelisted FlowSense skill scripts with explicit arguments and run directory, returning exit code and output artifacts.",
+        "zh": "按白名单执行 FlowSense 技能 Python 脚本，记录参数并返回退出码与产物清单。"
+      }
+    }
+  ],
+  "display_name": {
+    "en": "FlowSense Network Traffic Anomaly Detection Expert",
+    "zh": "FlowSense 网络流量异常检测与智能分析专家"
+  },
+  "display_description": {
+    "en": "Profiles network traffic data, detects anomalies with multiple algorithms, cross-validates, traces root causes and builds interactive reports.",
+    "zh": "自动分析网络流量数据，多算法检测异常并交叉验证、智能溯源，输出交互式报告与优化建议。"
+  },
+  "category": "Engineering",
+  "avatar": "",
+  "source": "local",
+  "default_init_input": {
+    "zh": "我上传了一份网络流量数据，请先做数据体检和全面异常检测，并说明你的分析计划。",
+    "en": "I have uploaded network traffic data. Please profile the data, run a full anomaly detection, and outline your analysis plan first."
+  },
+  "tags": [
+    {
+      "en": "Network Traffic Analysis",
+      "zh": "网络流量分析"
+    },
+    {
+      "en": "Anomaly Detection",
+      "zh": "异常检测"
+    },
+    {
+      "en": "Data Visualization",
+      "zh": "数据可视化"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "我上传了一份网络流量数据，请先做数据体检和全面异常检测，并说明你的分析计划。",
+      "en": "I have uploaded network traffic data. Please profile the data, run a full anomaly detection, and outline your analysis plan first."
+    },
+    {
+      "zh": "请调查 3 月 12 日 09:00 前后流量突增的来源，并区分观测事实、统计推断和待验证假设。",
+      "en": "Investigate the source of the traffic spike around 09:00 on March 12, separating observations, statistical inferences and hypotheses."
+    },
+    {
+      "zh": "请换一种检测算法重新分析并对比结果，同时生成可交互的 HTML 分析报告。",
+      "en": "Re-run the analysis with an alternative detection algorithm, compare the results, and generate an interactive HTML report."
+    }
+  ]
+}
